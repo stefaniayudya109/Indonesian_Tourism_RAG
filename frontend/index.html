@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nusantara Explorer — AI Tourism Assistant (RAG)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-compass"></i>
+                </div>
+                <div class="brand-text">
+                    <h2>Nusantara AI</h2>
+                    <span class="badge">NLP RAG Project</span>
+                </div>
+            </div>
+
+            <div class="sidebar-info">
+                <div class="info-card">
+                    <h4><i class="fa-solid fa-database"></i> Vector Database</h4>
+                    <p>FAISS (Facebook AI Similarity Search) - 384 Dimensi</p>
+                </div>
+                <div class="info-card">
+                    <h4><i class="fa-solid fa-brain"></i> Embedding Model</h4>
+                    <p>paraphrase-multilingual-MiniLM-L12-v2</p>
+                </div>
+                <div class="info-card">
+                    <h4><i class="fa-solid fa-robot"></i> LLM Engine</h4>
+                    <p>Groq (Llama-3.1-8b-instant)</p>
+                </div>
+                <div class="info-card">
+                    <h4><i class="fa-solid fa-map-location-dot"></i> Dataset</h4>
+                    <p>146 Destinasi Wisata (30+ Provinsi ID)</p>
+                </div>
+            </div>
+
+            <div class="quick-prompts">
+                <h3><i class="fa-solid fa-lightbulb"></i> Contoh Pertanyaan:</h3>
+                <button class="prompt-btn"
+                    onclick="sendQuickPrompt('Rekomendasikan pantai terbaik di Bali beserta harga tiketnya!')">
+                    Pantai terbaik di Bali
+                </button>
+                <button class="prompt-btn"
+                    onclick="sendQuickPrompt('Wisata alam di Jawa Barat dengan hawa dingin dan sejuk?')">
+                    Wisata alam sejuk di Jabar
+                </button>
+                <button class="prompt-btn"
+                    onclick="sendQuickPrompt('Tempat wisata sejarah yang murah atau gratis di Sumatera?')">
+                    Wisata sejarah murah di Sumatera
+                </button>
+                <button class="prompt-btn"
+                    onclick="sendQuickPrompt('Kapan waktu terbaik berkunjung ke Taman Nasional Way Kambas?')">
+                    Waktu ke Way Kambas
+                </button>
+            </div>
+
+            <div class="sidebar-footer">
+                <p>Natural Language Processing Project</p>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+            <!-- Header -->
+            <header class="chat-header">
+                <div class="header-title">
+                    <h1>Pemandu Wisata Indonesia</h1>
+                    <p>Chatbot Q&A Cerdas Berbasis RAG (Retrieval-Augmented Generation)</p>
+                </div>
+                <div class="header-actions">
+                    <button id="clearChatBtn" class="action-btn" title="Bersihkan Chat">
+                        <i class="fa-solid fa-rotate-right"></i> Reset Chat
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat Messages Box -->
+            <div id="chatBox" class="chat-box">
+                <div class="message bot-message">
+                    <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+                    <div class="message-content">
+                        <p>Halo! Saya <strong>WisataBot</strong>, asisten cerdas pemandu pariwisata Indonesia.</p>
+                        <p>Saya didukung oleh sistem <strong>RAG (Retrieval-Augmented Generation)</strong> yang
+                            menyimpan data destinasi wisata dari seluruh provinsi Indonesia di dalam <strong>Vector
+                                Database FAISS</strong>.</p>
+                        <p>Ada yang bisa saya bantu jelajahi hari ini? Silakan tanyakan seputar destinasi, harga tiket,
+                            lokasi, hingga waktu terbaik berkunjung!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Box -->
+            <div class="input-container">
+                <form id="chatForm" onsubmit="handleSend(event)">
+                    <div class="input-wrapper">
+                        <input type="text" id="userInput"
+                            placeholder="Tanyakan seputar wisata Indonesia... (contoh: Rekomendasi gunung di Jawa Timur)"
+                            autocomplete="off">
+                        <button type="submit" id="sendBtn">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
