@@ -1,124 +1,160 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nusantara Explorer — AI Tourism Assistant (RAG)</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="/static/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teman Jalan — Temukan Pariwisata Indonesia </title>
+  <style>
+    :root {
+      --blue: #0194f3; --blue-dark: #0077cc; --blue-soft: #eaf5ff;
+      --orange: #ff5e1f; --orange-dark: #e54d10; --bg: #f4f7fa;
+      --surface: #ffffff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    .container { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    .navbar { background: var(--blue); color: #fff; padding: 14px 0; position: sticky; top: 0; z-index: 50; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon { font-size: 26px; }
+    .brand-title { font-size: 20px; font-weight: 800; }
+    .brand-sub { font-size: 12px; opacity: 0.9; }
+    .nav-badge { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.32); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .hero { background: linear-gradient(135deg, #0194f3 0%, #0070c9 100%); color: #fff; padding: 36px 0 64px; }
+    .hero h1 { font-size: 30px; font-weight: 800; margin-bottom: 8px; }
+    .hero p { font-size: 15px; opacity: .92; }
+    .search-card { background: var(--surface); color: var(--text); border-radius: 14px; padding: 20px; margin-top: 24px; box-shadow: 0 8px 24px rgba(15,23,42,.08); }
+    .mode-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .mode-btn { border: 1px solid var(--border); background: #f8fafc; color: var(--muted); padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .mode-btn.active { background: var(--blue-soft); border-color: var(--blue); color: var(--blue-dark); }
+    .search-form { display: flex; gap: 10px; }
+    .search-form input { flex: 1; padding: 14px 16px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 15px; }
+    .btn-search { background: var(--orange); color: #fff; border: none; border-radius: 10px; padding: 0 24px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .btn-search:hover { background: var(--orange-dark); }
+    .quick-chips { margin-top: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .chip-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .chip { background: #f1f5f9; border: 1px solid var(--border); color: #334155; padding: 6px 12px; border-radius: 999px; font-size: 12px; cursor: pointer; }
+    .main-content { flex: 1; padding: 28px 20px 48px; }
+    .hidden { display: none !important; }
+    .empty-state, .loading-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 44px 24px; text-align: center; color: var(--muted); }
+    .spinner { width: 34px; height: 34px; border: 4px solid #e2e8f0; border-top-color: var(--blue); border-radius: 50%; margin: 0 auto 14px; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .answer-card { background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--blue); border-radius: 14px; padding: 22px; margin-bottom: 24px; }
+    .answer-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .answer-label { font-size: 12px; font-weight: 700; color: var(--blue); text-transform: uppercase; }
+    .mode-pill { background: #ecfdf5; color: #059669; border: 1px solid #a7f3d0; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .answer-body { font-size: 14.5px; color: #334155; }
+    .answer-body ul { margin: 8px 0 8px 20px; }
+    .sources-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+    .sources-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+    .source-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .source-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .source-title { font-size: 15px; font-weight: 700; }
+    .score-badge { background: var(--blue-soft); color: var(--blue-dark); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+    .source-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 11.5px; color: var(--muted); }
+    .meta-tag { background: #f1f5f9; padding: 2px 8px; border-radius: 6px; font-weight: 600; }
+    .source-snippet { font-size: 13px; color: #475569; }
+    .footer { background: #fff; border-top: 1px solid var(--border); padding: 16px 0; text-align: center; font-size: 12px; color: var(--muted); }
+    @media (max-width: 640px) { .search-form { flex-direction: column; } .btn-search { padding: 13px; } }
+  </style>
 </head>
-
 <body>
-    <div class="app-container">
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <div class="brand">
-                <div class="brand-icon">
-                    <i class="fa-solid fa-compass"></i>
-                </div>
-                <div class="brand-text">
-                    <h2>Nusantara AI</h2>
-                    <span class="badge">NLP RAG Project</span>
-                </div>
-            </div>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="brand-icon">✈️</span>
+        <div>
+          <div class="brand-title">Teman Jalan</div>
+          <div class="brand-sub">Pariwisata Indonesia</div>
+        </div>
+      </div>
+      <div class="nav-badge" id="statusBadge">FAISS • 497 Chunks</div>
+    </div>
+  </header>
 
-            <div class="sidebar-info">
-                <div class="info-card">
-                    <h4><i class="fa-solid fa-database"></i> Vector Database</h4>
-                    <p>FAISS (Facebook AI Similarity Search) - 384 Dimensi</p>
-                </div>
-                <div class="info-card">
-                    <h4><i class="fa-solid fa-brain"></i> Embedding Model</h4>
-                    <p>paraphrase-multilingual-MiniLM-L12-v2</p>
-                </div>
-                <div class="info-card">
-                    <h4><i class="fa-solid fa-robot"></i> LLM Engine</h4>
-                    <p>Groq (Llama-3.1-8b-instant)</p>
-                </div>
-                <div class="info-card">
-                    <h4><i class="fa-solid fa-map-location-dot"></i> Dataset</h4>
-                    <p>146 Destinasi Wisata (30+ Provinsi ID)</p>
-                </div>
-            </div>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Jelajahi & Ringkas Wisata Indonesia</h1>
+      <p>Cari destinasi, rekomendasi provinsi, atau ringkasan cepat berbasis Vector Database (FAISS) & NLP.</p>
 
-            <div class="quick-prompts">
-                <h3><i class="fa-solid fa-lightbulb"></i> Contoh Pertanyaan:</h3>
-                <button class="prompt-btn"
-                    onclick="sendQuickPrompt('Rekomendasikan pantai terbaik di Bali beserta harga tiketnya!')">
-                    Pantai terbaik di Bali
-                </button>
-                <button class="prompt-btn"
-                    onclick="sendQuickPrompt('Wisata alam di Jawa Barat dengan hawa dingin dan sejuk?')">
-                    Wisata alam sejuk di Jabar
-                </button>
-                <button class="prompt-btn"
-                    onclick="sendQuickPrompt('Tempat wisata sejarah yang murah atau gratis di Sumatera?')">
-                    Wisata sejarah murah di Sumatera
-                </button>
-                <button class="prompt-btn"
-                    onclick="sendQuickPrompt('Kapan waktu terbaik berkunjung ke Taman Nasional Way Kambas?')">
-                    Waktu ke Way Kambas
-                </button>
-            </div>
+      <!-- Search Card -->
+      <div class="search-card">
+        <div class="mode-tabs">
+          <button class="mode-btn active" data-mode="auto" type="button">✨ Otomatis</button>
+          <button class="mode-btn" data-mode="qa" type="button">💬 Tanya Jawab (Q&A)</button>
+          <button class="mode-btn" data-mode="summarize" type="button">📝 Ringkas (Summarize)</button>
+        </div>
 
-            <div class="sidebar-footer">
-                <p>Natural Language Processing Project</p>
-            </div>
-        </aside>
+        <form id="chatForm" class="search-form">
+          <input
+            type="text"
+            id="queryInput"
+            placeholder="Contoh: Ringkas wisata di Bali atau rekomendasi pantai populer..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="btn-search" id="submitBtn">
+            <span id="btnText">Cari Wisata</span>
+          </button>
+        </form>
 
-        <!-- Main Chat Area -->
-        <main class="chat-main">
-            <!-- Header -->
-            <header class="chat-header">
-                <div class="header-title">
-                    <h1>Pemandu Wisata Indonesia</h1>
-                    <p>Chatbot Q&A Cerdas Berbasis RAG (Retrieval-Augmented Generation)</p>
-                </div>
-                <div class="header-actions">
-                    <button id="clearChatBtn" class="action-btn" title="Bersihkan Chat">
-                        <i class="fa-solid fa-rotate-right"></i> Reset Chat
-                    </button>
-                </div>
-            </header>
+        <div class="quick-chips">
+          <span class="chip-label">Coba cepat:</span>
+          <button type="button" class="chip" data-q="Ringkas wisata di Bali" data-mode="summarize">Ringkas wisata di Bali</button>
+          <button type="button" class="chip" data-q="Apa saja wisata alam di Jawa Barat?" data-mode="qa">Wisata alam Jawa Barat</button>
+          <button type="button" class="chip" data-q="Rekomendasi wisata sejarah di Sumatera Barat" data-mode="qa">Sejarah Sumatera Barat</button>
+          <button type="button" class="chip" data-q="Ringkas destinasi budaya populer" data-mode="summarize">Ringkas wisata budaya</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            <!-- Chat Messages Box -->
-            <div id="chatBox" class="chat-box">
-                <div class="message bot-message">
-                    <div class="avatar"><i class="fa-solid fa-robot"></i></div>
-                    <div class="message-content">
-                        <p>Halo! Saya <strong>WisataBot</strong>, asisten cerdas pemandu pariwisata Indonesia.</p>
-                        <p>Saya didukung oleh sistem <strong>RAG (Retrieval-Augmented Generation)</strong> yang
-                            menyimpan data destinasi wisata dari seluruh provinsi Indonesia di dalam <strong>Vector
-                                Database FAISS</strong>.</p>
-                        <p>Ada yang bisa saya bantu jelajahi hari ini? Silakan tanyakan seputar destinasi, harga tiket,
-                            lokasi, hingga waktu terbaik berkunjung!</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Input Box -->
-            <div class="input-container">
-                <form id="chatForm" onsubmit="handleSend(event)">
-                    <div class="input-wrapper">
-                        <input type="text" id="userInput"
-                            placeholder="Tanyakan seputar wisata Indonesia... (contoh: Rekomendasi gunung di Jawa Timur)"
-                            autocomplete="off">
-                        <button type="submit" id="sendBtn">
-                            <i class="fa-solid fa-paper-plane"></i>
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </main>
+  <!-- Main Content -->
+  <main class="container main-content">
+    <!-- Loading State -->
+    <div id="loadingState" class="loading-box hidden">
+      <div class="spinner"></div>
+      <p>Mencari chunk paling relevan di Vector DB & menyusun jawaban...</p>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script src="/static/script.js"></script>
-</body>
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state">
+      <div class="empty-icon">🏝️</div>
+      <h3>Mau liburan ke mana hari ini?</h3>
+      <p>Ketik pertanyaan atau klik salah satu contoh di atas untuk melihat hasil retrieval & ringkasan RAG.</p>
+    </div>
 
+    <!-- Result Area -->
+    <section id="resultSection" class="result-section hidden">
+      <!-- Answer Card -->
+      <div class="answer-card">
+        <div class="answer-header">
+          <div>
+            <span class="answer-label">Hasil Asisten RAG</span>
+            <h2 id="resultQuery">-</h2>
+          </div>
+          <span class="mode-pill" id="resultMode">-</span>
+        </div>
+        <div class="answer-body" id="resultAnswer"></div>
+      </div>
+
+      <!-- Sources Cards -->
+      <div class="sources-header">
+        <h3>Referensi Destinasi dari Vector DB (<span id="sourceCount">0</span>)</h3>
+        <span class="sources-hint">Diurutkan berdasarkan skor kemiripan FAISS</span>
+      </div>
+      <div class="sources-grid" id="sourcesGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Proyek NLP • Retrieval-Augmented Generation (Chunking + Sentence-Transformers + FAISS + FastAPI)
+    </div>
+  </footer>
+
+  <script src="/static/script.js"></script>
+</body>
 </html>
